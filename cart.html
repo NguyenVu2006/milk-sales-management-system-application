@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart | MilkLux</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #fffef7 0%, #fce9b0 100%); color: #2d2218; }
+    .navbar { background: #2d2218; }
+    .cart-card { border-radius: 1.5rem; background: white; box-shadow: 0 16px 44px rgba(0,0,0,0.09); }
+    .btn-milk { background: linear-gradient(135deg, #f7c948, #ffb703); color: #2f241b; font-weight: 700; border: none; }
+    .btn-milk:hover { color: #2f241b; filter: brightness(0.95); }
+    .item-row { border-bottom: 1px solid #f0e7d4; padding: 1rem 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">MilkLux</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" id="loginLink">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cart.html">Cart <span class="badge bg-warning text-dark" id="cartCount">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="cart-card p-4 p-lg-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold">My cart</h2>
+          <p class="text-muted mb-0">Review your dairy selections before checkout.</p>
+        </div>
+        <a href="index.html" class="btn btn-outline-dark">Continue shopping</a>
+      </div>
+      <div id="cartItems"></div>
+      <div class="mt-4 border-top pt-3">
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <div class="mt-4">
+          <h5>Choose payment method</h5>
+          <div class="d-flex flex-wrap gap-3 mt-3">
+            <button class="btn btn-outline-dark" onclick="selectPayment('Card')">Card</button>
+            <button class="btn btn-outline-dark" onclick="selectPayment('QR Transfer')">QR Transfer</button>
+            <button class="btn btn-outline-dark" onclick="selectPayment('Direct')">Direct</button>
+          </div>
+          <div class="alert alert-info mt-3" id="paymentStatus">Selected method: None</div>
+          <div id="cardDetails" class="mt-3 d-none">
+            <label class="form-label">Card number</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9101 1121" />
+          </div>
+          <div id="qrDetails" class="mt-3 d-none">
+            <div class="border rounded p-3 bg-light text-center">
+              <h6>Bank transfer QR code</h6>
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=MilkLux%20Bank%20Transfer" alt="QR code" class="img-fluid mt-2" />
+              <p class="small text-muted mt-2 mb-0">Scan to complete bank transfer</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <h5>Choose delivery option</h5>
+            <div class="d-flex flex-wrap gap-3 mt-3">
+              <button class="btn btn-outline-dark" onclick="selectDelivery('Delivery')">Delivery</button>
+              <button class="btn btn-outline-dark" onclick="selectDelivery('Pickup')">Pickup in store</button>
+            </div>
+            <div class="alert alert-secondary mt-3" id="deliveryStatus">Selected delivery: None</div>
+            <div id="deliveryAddressBox" class="mt-3 d-none">
+              <label class="form-label">Delivery address</label>
+              <textarea class="form-control" id="deliveryAddress" rows="3" placeholder="Enter your full delivery address"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-milk mt-3" onclick="completeOrder()">Complete order</button>
+          <div id="orderAlert" class="alert alert-success mt-3 d-none"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-muted">© 2026 MilkLux. Freshness delivered with care.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const products = [
+      { id: 1, name: 'Golden Cow Milk', price: 4.5 },
+      { id: 2, name: 'Almond Bliss', price: 5.2 },
+      { id: 3, name: 'Oat Velvet', price: 5.0 },
+      { id: 4, name: 'Goat Cream Milk', price: 6.1 },
+      { id: 5, name: 'Chocolate Delight', price: 6.8 },
+      { id: 6, name: 'Protein Power', price: 7.4 },
+      { id: 7, name: 'Coconut Cream', price: 6.2 },
+      { id: 8, name: 'Strawberry Swirl', price: 6.5 },
+      { id: 9, name: 'Vanilla Velvet', price: 5.8 },
+      { id: 10, name: 'Barista Blend', price: 7.0 }
+    ];
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    const paymentStatus = document.getElementById('paymentStatus');
+    const orderAlert = document.getElementById('orderAlert');
+    const loginLink = document.getElementById('loginLink');
+    const cardDetails = document.getElementById('cardDetails');
+    const qrDetails = document.getElementById('qrDetails');
+    const deliveryStatus = document.getElementById('deliveryStatus');
+    const deliveryAddressBox = document.getElementById('deliveryAddressBox');
+    let selectedPayment = 'None';
+    let selectedDelivery = 'None';
+
+    function getStored(key, fallback) {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : fallback;
+    }
+
+    function saveStored(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getCart() {
+      return getStored('milkshop_cart', []);
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+    }
+
+    function updateAuthLinks() {
+      const currentUser = getStored('milkshop_currentUser', null);
+      loginLink.textContent = currentUser ? 'Logout' : 'Login';
+      loginLink.onclick = () => {
+        if (currentUser) {
+          localStorage.removeItem('milkshop_currentUser');
+          window.location.href = 'login.html';
+        }
+      };
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      if (!cart.length) {
+        cartItems.innerHTML = '<div class="text-muted">Your cart is empty. Add some delicious milk to get started.</div>';
+        cartTotal.textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      cartItems.innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        const itemTotal = product.price * item.quantity;
+        subtotal += itemTotal;
+        return `
+          <div class="item-row d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-1">${product.name}</h6>
+              <div class="text-muted small">Quantity: ${item.quantity}</div>
+            </div>
+            <div class="fw-semibold">$${itemTotal.toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+      cartTotal.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      paymentStatus.textContent = `Selected method: ${method}`;
+      cardDetails.classList.toggle('d-none', method !== 'Card');
+      qrDetails.classList.toggle('d-none', method !== 'QR Transfer');
+    }
+
+    function selectDelivery(method) {
+      selectedDelivery = method;
+      deliveryStatus.textContent = `Selected delivery: ${method}`;
+      deliveryAddressBox.classList.toggle('d-none', method !== 'Delivery');
+    }
+
+    function completeOrder() {
+      const cart = getCart();
+      if (!cart.length) {
+        orderAlert.className = 'alert alert-danger mt-3';
+        orderAlert.textContent = 'Your cart is empty.';
+        orderAlert.classList.remove('d-none');
+        return;
+      }
+      if (selectedPayment === 'None') {
+        orderAlert.className = 'alert alert-danger mt-3';
+        orderAlert.textContent = 'Choose a payment method before placing the order.';
+        orderAlert.classList.remove('d-none');
+        return;
+      }
+      if (selectedPayment === 'Card') {
+        const cardNumber = document.getElementById('cardNumber').value.trim();
+        if (!cardNumber) {
+          orderAlert.className = 'alert alert-danger mt-3';
+          orderAlert.textContent = 'Please enter your card number.';
+          orderAlert.classList.remove('d-none');
+          return;
+        }
+      }
+      if (selectedDelivery === 'Delivery') {
+        const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+        if (!deliveryAddress) {
+          orderAlert.className = 'alert alert-danger mt-3';
+          orderAlert.textContent = 'Please enter your delivery address.';
+          orderAlert.classList.remove('d-none');
+          return;
+        }
+      }
+      if (selectedDelivery === 'None') {
+        orderAlert.className = 'alert alert-danger mt-3';
+        orderAlert.textContent = 'Please choose a delivery option.';
+        orderAlert.classList.remove('d-none');
+        return;
+      }
+      const history = getStored('milkshop_purchaseHistory', []);
+      const order = {
+        id: Date.now(),
+        items: cart,
+        paymentMethod: selectedPayment,
+        deliveryMethod: selectedDelivery,
+        cardNumber: selectedPayment === 'Card' ? document.getElementById('cardNumber').value.trim() : null,
+        deliveryAddress: selectedDelivery === 'Delivery' ? document.getElementById('deliveryAddress').value.trim() : null,
+        total: cart.reduce((sum, item) => sum + item.quantity * products.find(p => p.id === item.id).price, 0).toFixed(2),
+        date: new Date().toLocaleString()
+      };
+      history.push(order);
+      saveStored('milkshop_purchaseHistory', history);
+      saveStored('milkshop_cart', []);
+      renderCart();
+      updateCartBadge();
+      orderAlert.className = 'alert alert-success mt-3';
+      orderAlert.textContent = `Order placed successfully via ${selectedPayment}.`;
+      orderAlert.classList.remove('d-none');
+    }
+
+    updateAuthLinks();
+    updateCartBadge();
+    renderCart();
+  </script>
+</body>
+</html>

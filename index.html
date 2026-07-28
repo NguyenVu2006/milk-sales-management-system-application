@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MilkLux | Premium Fresh Milk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --milk-cream: #fff8e8;
+      --milk-gold: #f7c948;
+      --milk-brown: #6b3d1f;
+      --milk-dark: #2c1d10;
+      --milk-soft: #fdf2d2;
+    }
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #fffdfa 0%, var(--milk-cream) 100%); color: var(--milk-dark); }
+    .navbar { background: rgba(44, 29, 16, 0.96); backdrop-filter: blur(12px); }
+    .hero-section { background: linear-gradient(120deg, rgba(255,248,232,0.95), rgba(247,201,72,0.35)); border-radius: 2rem; padding: 4rem 2rem; }
+    .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--milk-brown); }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; border: none; border-radius: 1.25rem; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(107,61,31,0.16); }
+    .product-img { height: 180px; object-fit: cover; border-radius: 1rem; }
+    .badge-soft { background: #ffe7a4; color: var(--milk-brown); }
+    .btn-milk { background: linear-gradient(135deg, var(--milk-gold), #ffb703); color: var(--milk-dark); font-weight: 700; border: none; }
+    .btn-milk:hover { color: var(--milk-dark); filter: brightness(0.95); }
+    .stats-card { border-radius: 1.2rem; background: white; box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+    .section-title { color: var(--milk-brown); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">MilkLux</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" id="loginLink">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-warning text-dark" id="cartCount">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <section class="hero-section shadow-sm">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge badge-soft rounded-pill px-3 py-2 mb-3">Freshly delivered daily</span>
+          <h1 class="hero-title">Sip the freshest milk experience curated for your family.</h1>
+          <p class="lead text-muted">Discover ten premium milk varieties, enjoy secure checkout, and track your orders with a modern dairy shopping experience.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#products" class="btn btn-milk btn-lg">Shop now</a>
+            <a href="cart.html" class="btn btn-outline-dark btn-lg">View cart</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="stats-card p-4">
+            <h4 class="section-title">Why customers love MilkLux</h4>
+            <ul class="list-group list-group-flush mt-3">
+              <li class="list-group-item">✓ Fast doorstep delivery</li>
+              <li class="list-group-item">✓ Trusted dairy partners</li>
+              <li class="list-group-item">✓ Secure card, QR, and direct payment</li>
+              <li class="list-group-item">✓ Simple purchase history tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title" id="products">Featured milk products</h2>
+        <span class="text-muted">10 premium options</span>
+      </div>
+      <div class="row g-4" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 text-muted">© 2026 MilkLux. Freshness delivered with care.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const products = [
+      { id: 1, name: 'Golden Cow Milk', price: 4.5, image: 'https://images.unsplash.com/photo-1559598467-f8b76c8155d3?auto=format&fit=crop&w=900&q=80', description: 'Creamy, pasteurized daily milk.' },
+      { id: 2, name: 'Almond Bliss', price: 5.2, image: 'https://images.unsplash.com/photo-1563636619-e9143da2b6f3?auto=format&fit=crop&w=900&q=80', description: 'Velvety almond milk with a nutty finish.' },
+      { id: 3, name: 'Oat Velvet', price: 5.0, image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=80', description: 'Smooth oat milk for cozy drinks.' },
+      { id: 4, name: 'Goat Cream Milk', price: 6.1, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80', description: 'Rich and lightly tangy flavor.' },
+      { id: 5, name: 'Chocolate Delight', price: 6.8, image: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=80', description: 'A sweet chocolate milk for all ages.' },
+      { id: 6, name: 'Protein Power', price: 7.4, image: 'https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=900&q=80', description: 'High-protein milk with balanced nutrition.' },
+      { id: 7, name: 'Coconut Cream', price: 6.2, image: 'https://images.unsplash.com/photo-1571801926297-0101f9d618f3?auto=format&fit=crop&w=900&q=80', description: 'Tropical and creamy coconut milk.' },
+      { id: 8, name: 'Strawberry Swirl', price: 6.5, image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80', description: 'A fruity twist with fresh strawberry notes.' },
+      { id: 9, name: 'Vanilla Velvet', price: 5.8, image: 'https://images.unsplash.com/photo-1628084781092-31a2fdc7e5a1?auto=format&fit=crop&w=900&q=80', description: 'Soft vanilla aroma for daily sipping.' },
+      { id: 10, name: 'Barista Blend', price: 7.0, image: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=900&q=80', description: 'Perfect for coffees and creamy lattes.' }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const cartCount = document.getElementById('cartCount');
+    const loginLink = document.getElementById('loginLink');
+
+    function getStored(key, fallback) {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : fallback;
+    }
+
+    function saveStored(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getCart() {
+      return getStored('milkshop_cart', []);
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+    }
+
+    function addToCart(productId) {
+      const qtyInput = document.querySelector(`input[data-product-id="${productId}"]`);
+      const quantity = parseInt(qtyInput ? qtyInput.value : '1', 10);
+      const safeQuantity = Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
+      const cart = getCart();
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += safeQuantity;
+      } else {
+        cart.push({ id: productId, quantity: safeQuantity });
+      }
+      saveStored('milkshop_cart', cart);
+      updateCartBadge();
+      alert(`Added ${safeQuantity} item(s) to your cart.`);
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = products.map(product => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-hover h-100 p-3">
+            <img src="${product.image}" alt="${product.name}" class="product-img mb-3" />
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <h5 class="card-title">${product.name}</h5>
+                <span class="badge badge-soft">Fresh</span>
+              </div>
+              <p class="text-muted small mt-2">${product.description}</p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <strong class="fs-5">$${product.price.toFixed(2)}</strong>
+                <div class="d-flex align-items-center gap-2">
+                  <input type="number" min="1" value="1" class="form-control form-control-sm" style="width: 70px;" data-product-id="${product.id}" />
+                  <button class="btn btn-milk" onclick="addToCart(${product.id})">Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateAuthLinks() {
+      const currentUser = getStored('milkshop_currentUser', null);
+      loginLink.textContent = currentUser ? 'Logout' : 'Login';
+      loginLink.onclick = () => {
+        if (currentUser) {
+          localStorage.removeItem('milkshop_currentUser');
+          window.location.href = 'login.html';
+        }
+      };
+    }
+
+    updateAuthLinks();
+    updateCartBadge();
+    renderProducts();
+  </script>
+</body>
+</html>

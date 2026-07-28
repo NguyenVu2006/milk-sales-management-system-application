@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact MilkLux</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #fffdf8 0%, #fef4cd 100%); color: #2f241b; }
+    .navbar { background: #2f241b; }
+    .lead { color: #6d5338; }
+    .form-card { background: #fff; border-radius: 1.4rem; box-shadow: 0 14px 40px rgba(0,0,0,0.08); }
+    .contact-icon { width: 48px; height: 48px; border-radius: 50%; background: #ffecaf; display: inline-flex; align-items: center; justify-content: center; color: #8b5e00; }
+    .btn-milk { background: linear-gradient(135deg, #f7c948, #ffb703); color: #2f241b; font-weight: 700; border: none; }
+    .btn-milk:hover { color: #2f241b; filter: brightness(0.95); }
+    .hero-card { background: linear-gradient(120deg, rgba(247,201,72,0.2), rgba(255,255,255,0.9)); border-radius: 1.6rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">MilkLux</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" id="loginLink">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-warning text-dark" id="cartCount">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <section class="hero-card p-4 p-lg-5 mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="fw-bold mb-3">Reach the MilkLux team anytime</h1>
+          <p class="lead">We are ready to help with orders, deliveries, special requests, and payment guidance for your milk subscription.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="form-card p-4">
+            <h5 class="fw-bold mb-3">Send us a message</h5>
+            <form id="contactForm">
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-milk w-100">Send message</button>
+            </form>
+            <div id="formAlert" class="alert alert-success mt-3 d-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row g-4 mt-2">
+      <div class="col-md-4">
+        <div class="form-card p-4 h-100">
+          <div class="contact-icon mb-3">📞</div>
+          <h5>Call us</h5>
+          <p class="text-muted mb-0">+84 912 345 678</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-card p-4 h-100">
+          <div class="contact-icon mb-3">✉️</div>
+          <h5>Email</h5>
+          <p class="text-muted mb-0">support@milklux.com</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-card p-4 h-100">
+          <div class="contact-icon mb-3">📍</div>
+          <h5>Visit us</h5>
+          <p class="text-muted mb-0">321 Dairy Avenue, Metro City</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 text-muted">© 2026 MilkLux. Freshness delivered with care.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    const alertBox = document.getElementById('formAlert');
+    const cartCount = document.getElementById('cartCount');
+    const loginLink = document.getElementById('loginLink');
+
+    function getStored(key, fallback) {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : fallback;
+    }
+
+    function saveStored(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getCart() {
+      return getStored('milkshop_cart', []);
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+    }
+
+    function updateAuthLinks() {
+      const currentUser = getStored('milkshop_currentUser', null);
+      loginLink.textContent = currentUser ? 'Logout' : 'Login';
+      loginLink.onclick = () => {
+        if (currentUser) {
+          localStorage.removeItem('milkshop_currentUser');
+          window.location.href = 'login.html';
+        }
+      };
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alertBox.className = 'alert alert-danger mt-3';
+        alertBox.textContent = 'Please fill in every field before sending.';
+        alertBox.classList.remove('d-none');
+        return;
+      }
+
+      const contacts = getStored('milkshop_contactMessages', []);
+      contacts.push({ name, email, message, createdAt: new Date().toLocaleString() });
+      saveStored('milkshop_contactMessages', contacts);
+
+      alertBox.className = 'alert alert-success mt-3';
+      alertBox.textContent = 'Thanks! Your message has been saved and our team will reply soon.';
+      alertBox.classList.remove('d-none');
+      form.reset();
+    });
+
+    updateCartBadge();
+    updateAuthLinks();
+  </script>
+</body>
+</html>

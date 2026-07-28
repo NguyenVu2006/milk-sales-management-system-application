@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | MilkLux</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #fffef8 0%, #f4e5bf 100%); color: #2f241b; }
+    .navbar { background: #2f241b; }
+    .profile-card { border-radius: 1.5rem; background: white; box-shadow: 0 16px 44px rgba(0,0,0,0.09); }
+    .avatar { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #f7c948, #ffb703); display: flex; align-items: center; justify-content: center; color: #2f241b; font-size: 1.7rem; font-weight: 800; }
+    .btn-milk { background: linear-gradient(135deg, #f7c948, #ffb703); color: #2f241b; font-weight: 700; border: none; }
+    .btn-milk:hover { color: #2f241b; filter: brightness(0.95); }
+    .form-control:focus { border-color: #f7c948; box-shadow: 0 0 0 0.2rem rgba(247,201,72,0.25); }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">MilkLux</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" id="loginLink">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-warning text-dark" id="cartCount">0</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="profile-card p-4 p-lg-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="text-center text-lg-start">
+            <div class="avatar mb-3" id="avatarInitial">U</div>
+            <h3 id="displayName">Your Profile</h3>
+            <p class="text-muted" id="displayEmail">Please sign in to update your details.</p>
+            <a href="cart.html" class="btn btn-milk mt-2">Go to cart</a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <h4 class="fw-bold mb-3">Edit your personal information</h4>
+          <form id="profileForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full name</label>
+                <input type="text" id="name" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" id="phone" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Address</label>
+                <input type="text" id="address" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" />
+              </div>
+            </div>
+            <button class="btn btn-milk mt-4" type="submit">Save changes</button>
+            <div id="profileAlert" class="alert alert-success mt-3 d-none"></div>
+          </form>
+
+          <div class="mt-5">
+            <h4 class="fw-bold mb-3">Purchase history</h4>
+            <div id="historyList" class="border rounded p-3 bg-light"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-muted">© 2026 MilkLux. Freshness delivered with care.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.getElementById('profileForm');
+    const alertBox = document.getElementById('profileAlert');
+    const cartCount = document.getElementById('cartCount');
+    const loginLink = document.getElementById('loginLink');
+
+    function getStored(key, fallback) {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : fallback;
+    }
+
+    function saveStored(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getCart() {
+      return getStored('milkshop_cart', []);
+    }
+
+    function updateCartBadge() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+    }
+
+    function updateAuthLinks() {
+      const currentUser = getStored('milkshop_currentUser', null);
+      loginLink.textContent = currentUser ? 'Logout' : 'Login';
+      loginLink.onclick = () => {
+        if (currentUser) {
+          localStorage.removeItem('milkshop_currentUser');
+          window.location.href = 'login.html';
+        }
+      };
+    }
+
+    function renderHistory() {
+      const history = getStored('milkshop_purchaseHistory', []);
+      const historyList = document.getElementById('historyList');
+      if (!history.length) {
+        historyList.innerHTML = '<p class="text-muted mb-0">No orders yet. Place an order from the cart page to see it here.</p>';
+        return;
+      }
+      historyList.innerHTML = history.slice().reverse().map(order => `
+        <div class="border rounded p-3 mb-2 bg-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Order #${order.id}</strong>
+            <span class="text-muted small">${order.date}</span>
+          </div>
+          <div class="text-muted small mt-2">Payment: ${order.paymentMethod}</div>
+          <div class="text-muted small">Total: $${order.total}</div>
+        </div>
+      `).join('');
+    }
+
+    function loadProfile() {
+      const currentUser = getStored('milkshop_currentUser', null);
+      if (!currentUser) {
+        document.getElementById('displayName').textContent = 'Please log in';
+        document.getElementById('displayEmail').textContent = 'Sign in first to manage your account.';
+        return;
+      }
+      document.getElementById('displayName').textContent = currentUser.name;
+      document.getElementById('displayEmail').textContent = currentUser.email;
+      document.getElementById('avatarInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('name').value = currentUser.name;
+      document.getElementById('email').value = currentUser.email;
+      document.getElementById('phone').value = currentUser.phone || '';
+      document.getElementById('address').value = currentUser.address || '';
+      document.getElementById('password').value = currentUser.password || '';
+      renderHistory();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const currentUser = getStored('milkshop_currentUser', null);
+      if (!currentUser) {
+        alertBox.className = 'alert alert-danger mt-3';
+        alertBox.textContent = 'Please log in first.';
+        alertBox.classList.remove('d-none');
+        return;
+      }
+      const updatedUser = {
+        ...currentUser,
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        password: document.getElementById('password').value.trim()
+      };
+      const users = getStored('milkshop_users', []);
+      const index = users.findIndex(user => user.email === currentUser.email);
+      if (index >= 0) {
+        users[index] = updatedUser;
+      }
+      saveStored('milkshop_users', users);
+      saveStored('milkshop_currentUser', updatedUser);
+      loadProfile();
+      alertBox.className = 'alert alert-success mt-3';
+      alertBox.textContent = 'Profile updated successfully.';
+      alertBox.classList.remove('d-none');
+    });
+
+    updateAuthLinks();
+    updateCartBadge();
+    loadProfile();
+    renderHistory();
+  </script>
+</body>
+</html>
